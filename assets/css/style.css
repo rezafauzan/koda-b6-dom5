@@ -25,6 +25,11 @@ nav {
     backdrop-filter: blur(1rem);
 }
 
+nav .brand {
+    display: flex;
+    justify-content: space-between;
+}
+
 nav .brand a {
     color: #FFFFFF;
     text-decoration: none;
@@ -53,6 +58,18 @@ nav ul li a.active {
 .search>.search-button {
     background: transparent;
     border: 0;
+}
+
+nav .hamburger {
+    display: none;
+}
+
+nav .hamburger button {
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
 }
 
 section#hero {
@@ -193,32 +210,58 @@ section#product {
 }
 
 @media (max-width: 768px) {
-    nav {
-        flex-direction: row;
+    nav .brand {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    nav.show {
+        flex-direction: column;
     }
 
     nav ul {
-        flex-direction: row;
+        display: none;
+        flex-direction: column;
     }
-    
+
+    nav .search {
+        display: none;
+    }
+
+    nav .hamburger {
+        display: block;
+    }
+
+    nav.show ul {
+        display: flex;
+    }
+
+    .hero-minicopy {
+        display: none;
+    }
+
     section#product {
         .section-body {
             .product-container {
                 flex-direction: column;
             }
+
+
         }
     }
 }
 
 @media (min-width: 769px) and (max-width: 1024px) {
     nav {
-        flex-direction: column;
+        flex-direction: row;
     }
-    
+
     nav ul {
-        flex-direction: column;
+        flex-direction: row;
         gap: 1rem;
     }
+
     section#product {
         .section-body {
             .product-container {
